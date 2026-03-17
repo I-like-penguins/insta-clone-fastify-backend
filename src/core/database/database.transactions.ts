@@ -29,10 +29,16 @@ const createTransactionHelpers = (db: Database) => {
             return statements.getAllReels.all()
         }
     }
+    const tagged = {
+      getGrid: () => {
+        return db.prepare("SELECT * FROM tagged_posts").all()
+      },
+    }
 
     return {
         posts,
         reels,
+      tagged,
     }
 }
 

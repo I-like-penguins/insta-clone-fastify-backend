@@ -25,7 +25,7 @@ async function databasePluginHelper(fastify: FastifyInstance) {
     caption TEXT,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
   );
-`)
+`);
 
     db.exec(`
     CREATE TABLE IF NOT EXISTS reels (
@@ -35,8 +35,14 @@ async function databasePluginHelper(fastify: FastifyInstance) {
       caption TEXT,
       views INTEGER DEFAULT 0
     );
-`)
+`);
 
+  db.exec(`CREATE TABLE tagged_posts (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  post_id UUID REFERENCES posts(id),
+  user_id UUID REFERENCES users(id), -- Der markierte User
+  tagged_by_id UUID REFERENCES users(id) -- Wer hat markiert?
+);`);
     const transactions = createTransactionHelpers(db)
 
     fastify.decorate("db", db)
