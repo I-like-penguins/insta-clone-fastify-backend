@@ -2,6 +2,7 @@ import Fastify from "fastify"
 import { databasePlugin } from "./core/database/database.plugin"
 import { postsRoutes } from "./modules/posts/posts.routes"
 import { reelsRoutes } from 'src/modules/reels/reels.routes';
+import { highlightsRoutes } from 'src/modules/highlights/highlights.routes';
 
 const fastify = Fastify({
     logger: true,
@@ -12,6 +13,7 @@ fastify.register(databasePlugin)
 // Register our new posts routes
 fastify.register(postsRoutes)
 fastify.register(reelsRoutes)
+fastify.register(highlightsRoutes)
 
 // Declare a default route
 fastify.get("/", function (request, reply) {

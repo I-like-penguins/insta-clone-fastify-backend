@@ -34,6 +34,14 @@ const createTransactionHelpers = (db: Database) => {
         return db.prepare("SELECT * FROM tagged_posts").all()
       },
     }
+    const highlights = {
+      getAll: async () => {
+        return db.prepare("SELECT * FROM highlights").all()
+      },
+      getById: async (id: string) => {
+        return db.prepare("SELECT * FROM highlights WHERE id = ?").get(id)
+      },
+    }
 
     return {
         posts,
